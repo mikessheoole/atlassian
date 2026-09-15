@@ -1,4 +1,4 @@
-# Robotic Grasping Detection with PointNet
+# CAD
 
 ## Problem Statement
 I have always been amazed by how quickly we can analyze what is the correct way to **hold an object**. As it is simple prowess, we often take this skill for granted. We are conditioned to grab our toothbrush by the handle and not the bristle, we know not to grab a knife by its sharp edge, and we also know there is no single universally correct way to grab a ball. A child typically starts developing the ability to grasp objects in the first few months of life and by 1 year old, the child is able to master the ```"pincer grasp"``` which is the use of the thumb and forefinger to pick up small objects. 
@@ -6,8 +6,8 @@ I have always been amazed by how quickly we can analyze what is the correct way 
 In the field of robotics, extensive research has been dedicated to teaching robots how to grasp objects, employing methods like **supervised**, **semi-supervised**, and **reinforcement learning**. Grasping objects poses a **complex** and **computationally intensive** challenge, especially in **real-time operations**. This project's focus is not on programming a robotic hand to physically grasp objects, but rather on determining **where to grasp them**. Similar to how humans learn to identify handles on objects, our goal is to train robots to recognize **optimal grasping points** on a specific set of objects, allowing them to apply this knowledge to **new objects**.
 
 <p align="center">
-  <img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/a42db359-e6d8-4d5a-ab09-d7b0d0b3933e" width="49%" />
-  <img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/daeca668-1135-4c86-b83f-57e5ee29b6a6" width="49%" />
+  <img src="https://github.com/yudhisteer/CAD/assets/59663734/a42db359-e6d8-4d5a-ab09-d7b0d0b3933e" width="49%" />
+  <img src="https://github.com/yudhisteer/CAD/assets/59663734/daeca668-1135-4c86-b83f-57e5ee29b6a6" width="49%" />
 </p>
 
 
@@ -19,7 +19,7 @@ In the field of robotics, extensive research has been dedicated to teaching robo
 
    - **ShapeNetSem** is a more compact subset, containing ```12,000``` models across ```270``` categories, each extensively annotated with real-world dimensions, material composition estimates, and volume and weight approximations at the category level.
 
-2. [UtensilsNet](https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/tree/main/Data)
+2. [UtensilsNet](https://github.com/yudhisteer/CAD/tree/main/Data)
 
     - Created my own custom dataset which consists of ```400``` point clouds of three object classes: **Knife**, **Pan**, and **Cup**. Data augmentation was used to increase size of dataset. More on data augmentation techniques in section 4. Part of the dataset has been uploaded to this GitHub repo.
 
@@ -27,7 +27,7 @@ In the field of robotics, extensive research has been dedicated to teaching robo
 ## Abstract
 
 <p align="center">
-  <img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/2eccede5-8b00-4b91-99bd-fe5998b237bf" width="70%" />
+  <img src="https://github.com/yudhisteer/CAD/assets/59663734/2eccede5-8b00-4b91-99bd-fe5998b237bf" width="70%" />
 </p>
 
 
@@ -167,7 +167,7 @@ Since the Input T-Net and Feature T-Net are themselves mini-PointNet, they both 
 Note that the shared MLPs are the ```core feature extraction``` component after the initial alignment and transformation by the Input T-Net and Feature T-Net.
 
 <p align="center">
-  <img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/98c4bf22-9078-4613-a247-8838bfd86cf7" width="100%" />
+  <img src="https://github.com/yudhisteer/CAD/assets/59663734/98c4bf22-9078-4613-a247-8838bfd86cf7" width="100%" />
 </p>
 
 In the full architecture of the PointNet, we can clearly see how the Input Transformation Network and the Feature Transformation Network are ```mini-PointNets``` themselves.
@@ -789,8 +789,8 @@ Thanks to [Polycam](https://poly.cam/), it is very easy to collect data with you
 
 
 <p align="center">
-  <img src=https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/df78eafc-d44d-4569-9d98-bb48a55b6061" width="49%" height="371px" />
-  <img src=https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/f51b3371-2570-4d12-857d-a11c1604420e" width="49%" />
+  <img src=https://github.com/yudhisteer/CAD/assets/59663734/df78eafc-d44d-4569-9d98-bb48a55b6061" width="49%" height="371px" />
+  <img src=https://github.com/yudhisteer/CAD/assets/59663734/f51b3371-2570-4d12-857d-a11c1604420e" width="49%" />
 </p>
 
 
@@ -817,7 +817,7 @@ The variable **outlier_cloud** now represents the ground plane as shown in blue 
 
 
 <div style="text-align: center;">
-  <video src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/8426310b-8ad8-4e15-b306-b459fccd5f58" controls="controls" style="max-width: 730px;">
+  <video src="https://github.com/yudhisteer/CAD/assets/59663734/8426310b-8ad8-4e15-b306-b459fccd5f58" controls="controls" style="max-width: 730px;">
   </video>
 </div>
 
@@ -841,11 +841,11 @@ Given our point cloud, we will add a little **jitter** on each point. That is, w
 
 <table>
   <tr>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/fdbce21e-b572-4226-a601-e3cb04cd1931" alt="Image 1" width="547"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/0f7bd8af-20a8-4008-8b0a-44e43a3caf66" alt="Image 2" width="543"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/6ff6468b-0dd7-479a-87e6-27ebfdeab586" alt="Image 3" width="548"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/01a6a721-173d-48b1-9729-41278c7346b3" alt="Image 4" width="503"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/3bdddf74-2562-417f-9207-c626ec9bc93b" alt="Image 5" width="502"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/fdbce21e-b572-4226-a601-e3cb04cd1931" alt="Image 1" width="547"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/0f7bd8af-20a8-4008-8b0a-44e43a3caf66" alt="Image 2" width="543"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/6ff6468b-0dd7-479a-87e6-27ebfdeab586" alt="Image 3" width="548"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/01a6a721-173d-48b1-9729-41278c7346b3" alt="Image 4" width="503"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/3bdddf74-2562-417f-9207-c626ec9bc93b" alt="Image 5" width="502"></td>
   </tr>
 </table>
 
@@ -869,11 +869,11 @@ The point cloud for this cup has around ```10,000``` points. We will first gener
 
 <table>
   <tr>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/f754a495-9090-4764-9ebd-21db414703e2" alt="Image 1" width="550"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/fc78235a-8def-4cfb-b96b-c041d8334508" alt="Image 2" width="484"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/d4ba5c75-72df-4aba-b2a3-1d40e67b4437" alt="Image 3" width="526"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/55d5041a-46f4-4887-b6e5-cacbd62df288" alt="Image 4" width="518"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/72b5196a-683d-48d1-aed2-c1bcca525706" alt="Image 5" width="447"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/f754a495-9090-4764-9ebd-21db414703e2" alt="Image 1" width="550"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/fc78235a-8def-4cfb-b96b-c041d8334508" alt="Image 2" width="484"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/d4ba5c75-72df-4aba-b2a3-1d40e67b4437" alt="Image 3" width="526"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/55d5041a-46f4-4887-b6e5-cacbd62df288" alt="Image 4" width="518"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/72b5196a-683d-48d1-aed2-c1bcca525706" alt="Image 5" width="447"></td>
   </tr>
 </table>
 
@@ -887,11 +887,11 @@ The last data augmentation we will do is to deform our point cloud about an axis
 
 <table>
   <tr>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/7428cde4-255a-42c2-8890-0c2bc512a812" alt="Image 1" width="439"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/2eb1242b-c301-4a69-b7c5-66bc2a265a55" alt="Image 2" width="532"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/f8c4e0bc-d80b-46b3-ac81-86762031c6c5" alt="Image 3" width="472"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/69eed6d8-0143-483d-90a5-dc371014e6ec" alt="Image 4" width="541"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/2d0609c2-8f40-4e0c-b362-cbfd358165e4" alt "Image 5" width="530"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/7428cde4-255a-42c2-8890-0c2bc512a812" alt="Image 1" width="439"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/2eb1242b-c301-4a69-b7c5-66bc2a265a55" alt="Image 2" width="532"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/f8c4e0bc-d80b-46b3-ac81-86762031c6c5" alt="Image 3" width="472"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/69eed6d8-0143-483d-90a5-dc371014e6ec" alt="Image 4" width="541"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/2d0609c2-8f40-4e0c-b362-cbfd358165e4" alt "Image 5" width="530"></td>
   </tr>
 </table>
 
@@ -914,10 +914,10 @@ For labeling, I chose the platform [Segments.ai](https://segments.ai/) which is 
 <table>
   <tr>
     <td>
-      <img width="479" alt="image" src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/69f25183-2758-4e88-8c67-0d37ad0a6047">
+      <img width="479" alt="image" src="https://github.com/yudhisteer/CAD/assets/59663734/69f25183-2758-4e88-8c67-0d37ad0a6047">
     </td>
     <td>
-      <img width="411" alt="image" src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/bf48bcba-9755-40d1-93ec-147cdeec6162">
+      <img width="411" alt="image" src="https://github.com/yudhisteer/CAD/assets/59663734/bf48bcba-9755-40d1-93ec-147cdeec6162">
     </td>
   </tr>
 </table>
@@ -932,10 +932,10 @@ For labeling, I chose the platform [Segments.ai](https://segments.ai/) which is 
 <table>
   <tr>
     <td>
-      <img width="629" alt="image" src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/226ade25-41b0-48bb-bec0-5138242cf9d5">
+      <img width="629" alt="image" src="https://github.com/yudhisteer/CAD/assets/59663734/226ade25-41b0-48bb-bec0-5138242cf9d5">
     </td>
     <td>
-      <img width="847" alt="image" src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/90c4f164-a442-4adb-bbf1-98bbf70c16fb">
+      <img width="847" alt="image" src="https://github.com/yudhisteer/CAD/assets/59663734/90c4f164-a442-4adb-bbf1-98bbf70c16fb">
     </td>
   </tr>
 </table>
@@ -943,7 +943,7 @@ For labeling, I chose the platform [Segments.ai](https://segments.ai/) which is 
 Below is a video of how we label points with the brush tool:
 
 <div style="text-align: center;">
-  <video src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/83fbcfab-c315-4f53-9e53-7430ac9e0a1e" controls="controls" style="max-width: 730px;">
+  <video src="https://github.com/yudhisteer/CAD/assets/59663734/83fbcfab-c315-4f53-9e53-7430ac9e0a1e" controls="controls" style="max-width: 730px;">
   </video>
 </div>
 
@@ -993,7 +993,7 @@ train_loss: 0.0258 | train_acc: 0.9955 | test_loss: 0.0286 | test_acc: 1.0000
 ```
 
 <p align="center">
-  <img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/f15d9aa1-f677-4d96-8f3e-31057f22d746" width="70%" />
+  <img src="https://github.com/yudhisteer/CAD/assets/59663734/f15d9aa1-f677-4d96-8f3e-31057f22d746" width="70%" />
 </p>
 
 
@@ -1011,7 +1011,7 @@ train_loss: 0.0353 | train_acc: 0.9890 | test_loss: 0.0406 | test_acc: 0.9870
 ```
 
 <p align="center">
-  <img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/326f3026-4b7c-4915-90e0-613afb7d6e37" width="70%" />
+  <img src="https://github.com/yudhisteer/CAD/assets/59663734/326f3026-4b7c-4915-90e0-613afb7d6e37" width="70%" />
 </p>
 
 
@@ -1026,14 +1026,14 @@ Below are some results we performed on our test dataset. We observe that the mod
 
 <table>
   <tr>
-    <td><img width="514" alt="image" src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/3f0ec298-1eac-43a1-9952-72fdbe4bdaba"></td>
-    <td><img width="489" alt="image" src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/a7c1519f-e762-4d22-8295-9e8e05ddcce1"></td>
-    <td><img width="564" alt="image" src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/f00871ab-2628-40a2-9c97-6e85fbdffb48"></td>
+    <td><img width="514" alt="image" src="https://github.com/yudhisteer/CAD/assets/59663734/3f0ec298-1eac-43a1-9952-72fdbe4bdaba"></td>
+    <td><img width="489" alt="image" src="https://github.com/yudhisteer/CAD/assets/59663734/a7c1519f-e762-4d22-8295-9e8e05ddcce1"></td>
+    <td><img width="564" alt="image" src="https://github.com/yudhisteer/CAD/assets/59663734/f00871ab-2628-40a2-9c97-6e85fbdffb48"></td>
   </tr>
   <tr>
-    <td><img width="445" alt="image" src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/fc1a8a66-6ca7-478e-b5ce-6c222133ecd7"></td>
-    <td><img width="453" alt="image" src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/ccdf3521-f485-46df-b435-459ee967f092"></td>
-    <td><img width="453" alt="image" src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/15b9ef20-5526-4b17-9071-b7222eec4aa5"></td>
+    <td><img width="445" alt="image" src="https://github.com/yudhisteer/CAD/assets/59663734/fc1a8a66-6ca7-478e-b5ce-6c222133ecd7"></td>
+    <td><img width="453" alt="image" src="https://github.com/yudhisteer/CAD/assets/59663734/ccdf3521-f485-46df-b435-459ee967f092"></td>
+    <td><img width="453" alt="image" src="https://github.com/yudhisteer/CAD/assets/59663734/15b9ef20-5526-4b17-9071-b7222eec4aa5"></td>
   </tr>
 </table>
 
@@ -1042,14 +1042,14 @@ Secondly, we scanned three more objects that were not part of our test dataset a
 
 <table>
   <tr>
-    <td><img width="410" alt="image" src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/3f5eee7b-7d4c-4240-8b10-ff71a9be6b23"></td>
-    <td><img width="427" alt="image" src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/8cc3e608-5e51-4772-b8d1-aa645f00cc69"></td>
-    <td><img width="447" alt="image" src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/d4dc8ca1-223b-459b-8d98-44892903983b"></td>
+    <td><img width="410" alt="image" src="https://github.com/yudhisteer/CAD/assets/59663734/3f5eee7b-7d4c-4240-8b10-ff71a9be6b23"></td>
+    <td><img width="427" alt="image" src="https://github.com/yudhisteer/CAD/assets/59663734/8cc3e608-5e51-4772-b8d1-aa645f00cc69"></td>
+    <td><img width="447" alt="image" src="https://github.com/yudhisteer/CAD/assets/59663734/d4dc8ca1-223b-459b-8d98-44892903983b"></td>
   </tr>
   <tr>
-    <td><img width="445" alt="image" src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/12e6bf5a-a962-4cf7-8635-ba569179c992"></td>
-    <td><img width="453" alt="image" src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/b8abdc63-4062-4f3f-891a-f0e8c73c62e6"></td>
-    <td><img width="446" alt="image" src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/c8f8cbaa-3943-46bd-90e7-9ceada2cc5f6"></td>
+    <td><img width="445" alt="image" src="https://github.com/yudhisteer/CAD/assets/59663734/12e6bf5a-a962-4cf7-8635-ba569179c992"></td>
+    <td><img width="453" alt="image" src="https://github.com/yudhisteer/CAD/assets/59663734/b8abdc63-4062-4f3f-891a-f0e8c73c62e6"></td>
+    <td><img width="446" alt="image" src="https://github.com/yudhisteer/CAD/assets/59663734/c8f8cbaa-3943-46bd-90e7-9ceada2cc5f6"></td>
   </tr>
 </table>
 
@@ -1070,11 +1070,11 @@ Similarly, we test our model on our test dataset and we observe that at epoch 10
     <th>Epoch 250</th>
   </tr>
   <tr>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/47aa781d-a8be-41a6-96fd-6d0d3957f406" alt="Image 1" width="602"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/4ccf8496-8fb2-4d31-911a-d12ecaaaa88c" alt="Image 2" width="499"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/70928637-c6de-4aa7-a06d-3d637a9096e0" alt="Image 3" width="562"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/dfb707fe-8543-4324-b00b-02cf751ccfb4" alt="Image 4" width="550"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/2565cf99-c57c-4b5f-b07c-2fbf6a21e181" alt="Image 5" width="500"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/47aa781d-a8be-41a6-96fd-6d0d3957f406" alt="Image 1" width="602"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/4ccf8496-8fb2-4d31-911a-d12ecaaaa88c" alt="Image 2" width="499"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/70928637-c6de-4aa7-a06d-3d637a9096e0" alt="Image 3" width="562"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/dfb707fe-8543-4324-b00b-02cf751ccfb4" alt="Image 4" width="550"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/2565cf99-c57c-4b5f-b07c-2fbf6a21e181" alt="Image 5" width="500"></td>
   </tr>
 </table>
 
@@ -1091,11 +1091,11 @@ With the pan dataset, we have our best results  at epoch 150. After that, our re
     <th>Epoch 250</th>
   </tr>
   <tr>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/7c94faa5-6540-4b91-8b01-a066045a7558" alt="Image 6" width="454"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/aa448978-ba9b-489d-936f-148f34e5b105" alt="Image 7" width="461"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/c428b4f2-d616-46bd-b633-23d851a7b168" alt="Image 8" width="522"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/572fb124-0f12-426c-baef-60d504aaac8f" alt="Image 9" width="462"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/3534bf17-6cba-4270-bf3f-a6f5e536ef68" alt="Image 10" width="443"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/7c94faa5-6540-4b91-8b01-a066045a7558" alt="Image 6" width="454"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/aa448978-ba9b-489d-936f-148f34e5b105" alt="Image 7" width="461"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/c428b4f2-d616-46bd-b633-23d851a7b168" alt="Image 8" width="522"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/572fb124-0f12-426c-baef-60d504aaac8f" alt="Image 9" width="462"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/3534bf17-6cba-4270-bf3f-a6f5e536ef68" alt="Image 10" width="443"></td>
   </tr>
 </table>
 
@@ -1110,11 +1110,11 @@ We tested the model with the out-of-sample dataset of the mug. Although, we can 
     <th>Epoch 188</th>
   </tr>
   <tr>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/7418ee3a-d49d-4e18-ad0b-dbed733ea5a6" alt="Image 11" width="486"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/912dfaea-e536-4a1b-929c-2069ea5389ad" alt="Image 12" width="429"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/1b301675-4b1f-4604-9524-fbdfac4df272" alt="Image 13" width="344"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/6215bdc8-82ad-4c66-b6a6-aabe8c1b4776" alt="Image 14" width="449"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/3f0dd670-8c5f-4988-995f-a38f4380e615" alt="Image 15" width="427"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/7418ee3a-d49d-4e18-ad0b-dbed733ea5a6" alt="Image 11" width="486"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/912dfaea-e536-4a1b-929c-2069ea5389ad" alt="Image 12" width="429"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/1b301675-4b1f-4604-9524-fbdfac4df272" alt="Image 13" width="344"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/6215bdc8-82ad-4c66-b6a6-aabe8c1b4776" alt="Image 14" width="449"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/3f0dd670-8c5f-4988-995f-a38f4380e615" alt="Image 15" width="427"></td>
   </tr>
 </table>
 
@@ -1130,11 +1130,11 @@ Still no luck with the point cloud of the detergent. At epoch 260 we segmented h
     <th>Epoch 280</th>
   </tr>
   <tr>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/b194e70b-36b5-41cd-b3b1-4d19d29f5ab6" alt="Image 16" width="442"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/7945fd32-6c27-456c-9dc7-e4502d48884f" alt="Image 17" width="431"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/c7b8208c-75cb-4a9a-9767-a3d4a24df50e" alt="Image 18" width="391"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/4d94f7b1-d7eb-4df2-bef3-56d855370a53" alt="Image 19" width="411"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/f9cec748-c213-48a4-87be-635f6438bb54" alt="Image 20" width="390"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/b194e70b-36b5-41cd-b3b1-4d19d29f5ab6" alt="Image 16" width="442"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/7945fd32-6c27-456c-9dc7-e4502d48884f" alt="Image 17" width="431"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/c7b8208c-75cb-4a9a-9767-a3d4a24df50e" alt="Image 18" width="391"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/4d94f7b1-d7eb-4df2-bef3-56d855370a53" alt="Image 19" width="411"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/f9cec748-c213-48a4-87be-635f6438bb54" alt="Image 20" width="390"></td>
   </tr>
 </table>
 
@@ -1149,11 +1149,11 @@ At epoch 240, we could see we correctly segmented part of the handle. Alas, simi
     <th>Epoch 250</th>
   </tr>
   <tr>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/e737a4f3-023a-480d-877f-52f170df54c7" alt="Image 21" width="348"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/98c0e23f-162f-48e4-9b3b-d3a15367c948" alt="Image 22" width="340"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/e89cd972-b53c-4063-ac1d-f0643f919d7b" alt="Image 23" width="369"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/41867d34-b330-4c61-972f-1378a76201f7" alt="Image 24" width="369"></td>
-    <td><img src="https://github.com/yudhisteer/Robotic-Grasping-Detection-with-PointNet/assets/59663734/91274274-7e07-4242-8191-c39c03ec067a" alt="Image 25" width="380"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/e737a4f3-023a-480d-877f-52f170df54c7" alt="Image 21" width="348"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/98c0e23f-162f-48e4-9b3b-d3a15367c948" alt="Image 22" width="340"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/e89cd972-b53c-4063-ac1d-f0643f919d7b" alt="Image 23" width="369"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/41867d34-b330-4c61-972f-1378a76201f7" alt="Image 24" width="369"></td>
+    <td><img src="https://github.com/yudhisteer/CAD/assets/59663734/91274274-7e07-4242-8191-c39c03ec067a" alt="Image 25" width="380"></td>
   </tr>
 </table>
 
